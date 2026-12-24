@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>小小星球・溫柔補給站</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- 網頁標題 -->
+    <header>
+        <h1>小小星球</h1>
+        <h2>溫柔補給站</h2>
+    </header>
+
+    <!-- 遊戲主要畫面 -->
+    <main>
+
+        <section id="game">
+
+            <canvas id="world"
+                    width="480"
+                    height="270">
+            </canvas>
+
+            <h2 id="scene-title">歡迎來到小小星球</h2>
+
+            <p id="message">
+                不管今天過得如何，
+                這裡永遠都有你的位置。
+            </p>
+
+        </section>
+
+        <!-- 場景選擇 -->
+        <nav>
+
+            <button id="garden">星星花園</button>
+
+            <button id="luck">好運補給屋</button>
+
+            <button id="picnic">朋友野餐區</button>
+
+            <button id="wish">秘密許願樹</button>
+
+        </nav>
+
+        <input id="wish-input"
+       type="text"
+       maxlength="60"
+       placeholder="在這裡寫下你的願望……"
+       hidden>
+
+        <!-- 遊戲操作 -->
+        <section id="controls">
+
+            <button id="feed">餵食</button>
+
+            <button id="pet">摸摸動物</button>
+
+            <button id="day-night">切換日夜</button>
+
+            <button id="music">播放音樂</button>
+
+        </section>
+
+        <!-- 愛心計數 -->
+        <p>
+            愛心數量：
+            <span id="hearts">0</span>
+        </p>
+
+
+<!-- 隱藏彩蛋 -->
+
+<button id="secret-gift" hidden>
+    收下一封秘密信件
+</button>
+
+<section id="secret-letter" hidden>
+
+    <h2>給親愛的朋友</h2>
+
+    <p id="secret-message"></p>
+
+    <button id="close-letter">
+        好好收藏
+    </button>
+
+</section>
+
+
+    </main>
+
+    <!-- 網頁底部 -->
+    <footer>
+        <p>願所有溫柔，都能在某一天回到你身邊。</p>
+    </footer>
+
+<audio id="bgm" src="audio/bgm.mp3" loop></audio>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
+
