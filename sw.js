@@ -1,5 +1,5 @@
 /* 每次發布新版本時更新 CACHE 字串。 */
-const CACHE="little-planet-v2.3.0-"+encodeURIComponent(self.registration.scope);
+const CACHE="little-planet-v2.3.1-"+encodeURIComponent(self.registration.scope);
 const PREFIX="little-planet-";
 const ASSETS=["./","./index.html","./wish-studio.js","./holidays.js","./style.css","./art.js","./luck-data.js","./luck.js","./script.js","./social-config.js","./social.js","./manifest.webmanifest","./icons/icon-192.png","./icons/icon-512.png","./audio/bgm.mp3"];
 self.addEventListener("install",event=>{

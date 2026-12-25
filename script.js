@@ -1,4 +1,4 @@
-/* 小小星球 2.3 — 互動與本機生活紀錄。無外部 API。 */
+/* 小小星球 2.3.1 — 互動與本機生活紀錄。無外部 API。 */
 "use strict";
 const $ = id => document.getElementById(id);
 const KEY="littlePlanetV2";
@@ -131,15 +131,15 @@ $("feed").addEventListener("click",()=>{
 });
 $("pet").addEventListener("click",()=>{state.hearts++;markTask("pet");effect={type:"pet",start:performance.now()};message("橘子輕輕蹭了蹭你，送你一個溫暖的抱抱。");refresh();});
 function showWishPreview(text){
- lastWishText=text;const token=++wishPreviewToken,parts=WishStudio.parse(text),recognized=parts.some(x=>x.recognized);
+ lastWishText=text;const token=++wishPreviewToken,parts=WishStudio.parse(text),recognized=parts.some(x=>x.recognized),hasPersonal=parts.some(x=>!x.recognized);
  $("wish-preview-panel").hidden=currentScene!=="wish";
  $("wish-preview-text").textContent=text;
- $("wish-preview-label").textContent=recognized?"已辨識："+WishStudio.describe(text)+(parts.length>=8?"（最多展示 8 個主體）":""):"此願望尚未辨識到具體物件，先用星光為你祝福。";
+ $("wish-preview-label").textContent=recognized?"願望意象："+WishStudio.describe(text)+(hasPersonal?"（未辨識到的詞句以專屬動態意象呈現）":"")+(parts.length>=8?"（最多展示 8 個主體）":""):"專屬願望意象：尚未辨識到具體物件，以專屬配色、動態圖案與願望文字呈現。";
  const canvas=$("wish-preview-canvas"),start=performance.now();
- const frame=t=>{if(token!==wishPreviewToken||t-start>8000||currentScene!=="wish")return;WishStudio.preview(canvas,text,t-start);requestAnimationFrame(frame);};
- WishStudio.preview(canvas,text,0);requestAnimationFrame(frame);
+ const frame=t=>{if(token!==wishPreviewToken||t-start>8000||currentScene!=="wish")return;WishStudio.preview(canvas,parts,t-start);requestAnimationFrame(frame);};
+ WishStudio.preview(canvas,parts,0);requestAnimationFrame(frame);
 }
-function playWish(kind,text=""){effect={type:"wish",kind,text,start:performance.now()};const items=WishStudio.parse(text);message(items.some(i=>i.recognized)?"你的願望化成了「"+WishStudio.describe(text)+"」。":"這個願望先化為通用星光；還沒辨識到對應物件。");showWishPreview(text);}
+function playWish(kind,text=""){effect={type:"wish",kind,text,start:performance.now()};const items=WishStudio.parse(text);message(items.some(i=>i.recognized)?"你的願望化成了「"+WishStudio.describe(text)+"」。":"這個願望先化為專屬意象；保留你的原文，並以獨特的配色與動態圖案呈現。");showWishPreview(text);}
 function sendWish(){const text=$("wish-input").value.trim();if(!text){toast("先寫下你的願望吧。");return;}const kind=classify(text);state.wishes++;state.wishHistory.push({id:uid(),date:dateKey(),text:text.slice(0,120),kind:kind.id});$("wish-input").value="";playWish(kind.id,text);refresh();}
 $("wish-preview-replay").addEventListener("click",()=>{if(lastWishText)playWish(classify(lastWishText).id,lastWishText);});
 

@@ -24,7 +24,7 @@
       <button data-page="expenses"><span>◈</span>記帳</button>
       <button data-page="social"><span>♧</span>好友</button>
       <button data-page="profile"><span>⌂</span>我的</button>
-      <div class="nav-note">小小星球 2.3<br>慢慢來，就很好。</div>
+      <div class="nav-note">小小星球 2.3.1<br>慢慢來，就很好。</div>
     </nav>
     <main>
       <section id="page-planet" class="page">
@@ -37,7 +37,7 @@
             <div class="scene-nav" aria-label="切換場景">
               <button data-scene="home" class="active">✦ 星球入口</button><button data-scene="garden">✿ 星星花園</button><button data-scene="luck">⌂ 好運補給屋</button><button data-scene="picnic">▧ 朋友野餐區</button><button data-scene="wish">❋ 秘密許願樹</button>
             </div>
-            <div id="wish-box" hidden><label for="wish-input">你的願望</label><div class="field-row"><input id="wish-input" maxlength="120" placeholder="例如：希望工作順利、去旅行……"><button id="send-wish">放飛願望</button></div><small>免費像素組合：支援動物品種、人物外觀及多個願望主體；無法辨識時以通用星光呈現。願望預設私人。</small></div>
+            <div id="wish-box" hidden><label for="wish-input">你的願望</label><div class="field-row"><input id="wish-input" maxlength="120" placeholder="例如：希望工作順利、去旅行……"><button id="send-wish">放飛願望</button></div><small>免費像素願望意象：支援動物、人物特徵、抽象願望與多個主體；未辨識的詞句也會產生專屬動態意象並保留原文。願望預設私人。</small></div>
             <div id="luck-tools" class="luck-tools" hidden>
               <label for="luck-theme">選一種今天需要的祝福</label>
               <select id="luck-theme"><option value="all">全部主題・隨機好運</option></select>
@@ -119,7 +119,7 @@
           <article class="panel"><h3>App 與資料管理</h3><div class="settings-stack"><button id="install-app">安裝小小星球 App</button><p id="install-help" class="muted small">使用正式 HTTPS 網址開啟可安裝；支援情況依瀏覽器而異。</p><button id="export-data" class="soft">匯出資料備份</button><label class="file-label">匯入資料備份（會取代目前資料）<input id="import-data" type="file" accept=".json,application/json"></label><button id="reset-data" class="soft danger">清除本裝置的小小星球資料</button><p class="notice">日記、未分享願望、記帳及收藏冊只存在目前瀏覽器，不會自動雲端同步。好友祝福信箱及已分享內容使用好友帳號。清理瀏覽器或更換裝置可能遺失紀錄，請定期備份。備份檔含私人內容，請勿公開。</p><p id="storage-status" class="muted small" role="status"></p></div></article>
         </div>
       </section>
-      <footer>願所有溫柔，都能在某一天回到你身邊。<span>小小星球 v2.3</span></footer>
+      <footer>願所有溫柔，都能在某一天回到你身邊。<span>小小星球 v2.3.1</span></footer>
     </main>
   </div>
   <dialog id="letter-dialog"><div class="letter"><div class="section-head"><span class="eyebrow">一封給你的信</span><button id="close-letter" aria-label="關閉信件" class="soft">×</button></div><h2 id="letter-title"></h2><p id="letter-message"></p><button id="letter-done" class="gold">好好收藏</button></div></dialog>
