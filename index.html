@@ -1,114 +1,141 @@
-
 <!DOCTYPE html>
 <html lang="zh-Hant">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>小小星球・溫柔補給站</title>
-
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#172a36">
+  <meta name="description" content="小小星球・溫柔補給站，給每一天一點溫柔。">
+  <title>小小星球・溫柔補給站 2.3</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-    <!-- 網頁標題 -->
-    <header>
-        <h1>小小星球</h1>
-        <h2>溫柔補給站</h2>
-    </header>
-
-    <!-- 遊戲主要畫面 -->
+  <header class="topbar">
+    <div class="brand"><img src="icons/icon-192.png" alt="" width="44" height="44"><div><h1 id="brand-title">小小星球<span>・溫柔補給站</span></h1><p>每天，留一點溫柔給自己。</p></div></div>
+    <div class="top-actions"><span class="heart-pill" aria-label="愛心餘額">♥ <strong id="hearts">0</strong></span><button id="day-night" class="soft" aria-label="切換日夜">☾ 夜晚</button><button id="music" class="soft" aria-pressed="false">♫ 音樂</button></div>
+  </header>
+  <div class="layout">
+    <nav class="app-nav" aria-label="主要導覽">
+      <button data-page="planet" class="active" aria-current="page"><span>✦</span>星球</button>
+      <button data-page="diary"><span>▤</span>日記</button>
+      <button data-page="calendar"><span>▦</span>月曆</button>
+      <button data-page="expenses"><span>◈</span>記帳</button>
+      <button data-page="social"><span>♧</span>好友</button>
+      <button data-page="profile"><span>⌂</span>我的</button>
+      <div class="nav-note">小小星球 2.3<br>慢慢來，就很好。</div>
+    </nav>
     <main>
-
-        <section id="game">
-
-            <canvas id="world"
-                    width="480"
-                    height="270">
-            </canvas>
-
-            <h2 id="scene-title">歡迎來到小小星球</h2>
-
-            <p id="message">
-                不管今天過得如何，
-                這裡永遠都有你的位置。
-            </p>
-
+      <section id="page-planet" class="page">
+        <div class="page-heading"><div><p class="eyebrow" id="today-date"></p><h2>歡迎回到小小星球</h2></div><button class="soft" id="to-diary">記錄今天 →</button></div>
+        <div class="planet-grid">
+          <article class="panel world-panel">
+            <div class="world-top"><span id="scene-tag">星球入口</span><span class="live-dot">小動物陪伴中</span></div>
+            <canvas id="world" width="480" height="270" aria-label="原創像素風倉鼠與貓咪，隨場景切換背景和動畫"></canvas>
+            <div class="scene-copy"><h3 id="scene-title">歡迎來到小小星球</h3><p id="message" role="status">不管今天過得如何，這裡永遠都有你的位置。</p></div>
+            <div class="scene-nav" aria-label="切換場景">
+              <button data-scene="home" class="active">✦ 星球入口</button><button data-scene="garden">✿ 星星花園</button><button data-scene="luck">⌂ 好運補給屋</button><button data-scene="picnic">▧ 朋友野餐區</button><button data-scene="wish">❋ 秘密許願樹</button>
+            </div>
+            <div id="wish-box" hidden><label for="wish-input">你的願望</label><div class="field-row"><input id="wish-input" maxlength="120" placeholder="例如：希望工作順利、去旅行……"><button id="send-wish">放飛願望</button></div><small>免費像素組合：支援動物品種、人物外觀及多個願望主體；無法辨識時以通用星光呈現。願望預設私人。</small></div>
+            <div id="luck-tools" class="luck-tools" hidden>
+              <label for="luck-theme">選一種今天需要的祝福</label>
+              <select id="luck-theme"><option value="all">全部主題・隨機好運</option></select>
+              <p class="muted small" id="luck-draw-note">120 則原創祝福，抽完才重新洗牌。</p>
+            </div>
+            <div class="controls"><button id="feed">餵食</button><button id="pet">摸摸動物</button><button id="secret-gift" class="gold" hidden>閱讀秘密信件</button></div>
+            <article id="luck-result" class="luck-result" hidden aria-live="polite">
+              <div class="luck-result-top"><span id="luck-card-category" class="tag"></span><span class="luck-card-number" id="luck-card-number"></span></div>
+              <h3 id="luck-card-title"></h3>
+              <p id="luck-card-body"></p>
+              <div class="luck-card-actions"><button id="luck-save" class="gold">收藏好運籤</button><button id="luck-download" class="soft">下載 PNG</button><button id="luck-share" class="soft">分享祝福圖</button><button id="luck-gift" class="soft">贈送好友</button></div>
+            </article>
+          </article>
+          <aside class="planet-aside">
+            <article class="panel compact"><div class="section-head"><h3>今日的小小任務</h3><span id="task-progress" class="tag">0/6</span></div><div class="progress"><div id="task-bar"></div></div><div id="tasks"></div><p class="muted small">按自己的步調就好，沒完成也沒關係。</p></article>
+            <article class="panel compact"><h3>星球收藏</h3><div class="stat-row"><div><strong id="flower-total">0</strong><small>紀念花</small></div><div><strong id="wish-total">0</strong><small>願望星</small></div><div><strong id="streak-total">0</strong><small>日記天數</small></div></div><button class="soft full" id="go-shop">前往愛心商店 →</button></article>
+          </aside>
+        </div>
+        <section id="luck-section" class="luck-section" hidden>
+          <article class="panel luck-daily"><div class="section-head"><h3>今日專屬幸運補給</h3><span id="luck-date" class="tag"></span></div>
+            <div class="luck-daily-grid">
+              <div class="luck-tile"><span class="luck-kicker">幸運色</span><div id="luck-swatch" class="luck-swatch" aria-hidden="true"></div><strong id="luck-color"></strong><small id="luck-color-code"></small></div>
+              <div class="luck-tile"><span class="luck-kicker">幸運小物</span><canvas id="luck-item-art" width="48" height="48" aria-hidden="true"></canvas><strong id="luck-item"></strong><small id="luck-item-note"></small></div>
+              <div class="luck-tile luck-task"><span class="luck-kicker">療癒小任務</span><strong id="luck-task-title"></strong><small id="luck-task-note"></small><button id="luck-task-done" class="soft" aria-pressed="false">完成小任務</button></div>
+            </div><p class="muted small">每日依本裝置日期更新；幸運內容是趣味鼓勵，不是運勢預測。任務可以自由選擇是否完成。</p>
+          </article>
+          <article class="panel luck-collection"><div class="section-head"><h3>好運籤收藏冊</h3><span id="luck-count" class="tag">0 / 120</span></div><div class="luck-collection-bar"><label for="luck-filter">篩選收藏</label><select id="luck-filter"><option value="all">全部主題</option></select></div><div id="luck-collection-list" class="luck-collection-list"></div><p class="muted small">收藏存在這個瀏覽器，也會包含在資料備份中。可重看、下載或送給好友。</p></article>
         </section>
-
-        <!-- 場景選擇 -->
-        <nav>
-
-            <button id="garden">星星花園</button>
-
-            <button id="luck">好運補給屋</button>
-
-            <button id="picnic">朋友野餐區</button>
-
-            <button id="wish">秘密許願樹</button>
-
-        </nav>
-
-        <input id="wish-input"
-       type="text"
-       maxlength="60"
-       placeholder="在這裡寫下你的願望……"
-       hidden>
-
-        <!-- 遊戲操作 -->
-        <section id="controls">
-
-            <button id="feed">餵食</button>
-
-            <button id="pet">摸摸動物</button>
-
-            <button id="day-night">切換日夜</button>
-
-            <button id="music">播放音樂</button>
-
-        </section>
-
-        <!-- 愛心計數 -->
-        <p>
-            愛心數量：
-            <span id="hearts">0</span>
-        </p>
-
-
-<!-- 隱藏彩蛋 -->
-
-<button id="secret-gift" hidden>
-    收下一封秘密信件
-</button>
-
-<section id="secret-letter" hidden>
-
-    <h2>給親愛的朋友</h2>
-
-    <p id="secret-message"></p>
-
-    <button id="close-letter">
-        好好收藏
-    </button>
-
-</section>
-
-
+        <article id="wish-preview-panel" class="panel wish-preview-panel" hidden><div class="section-head"><h3>願望具象化</h3><button id="wish-preview-replay" class="soft">重播動畫</button></div><canvas id="wish-preview-canvas" width="320" height="150" aria-label="依願望組合的像素圖案"></canvas><p id="wish-preview-text" class="wish-preview-text"></p><p id="wish-preview-label" class="notice"></p></article>
+        <article id="wish-history-panel" class="panel" hidden><div class="section-head"><h3>我的願望星</h3><span class="muted small">可重播動畫</span></div><div id="wish-history" class="record-list"></div></article>
+      </section>
+      <section id="page-diary" class="page" hidden>
+        <div class="page-heading"><div><p class="eyebrow">我的生活紀錄</p><h2>每日心情日記</h2></div><button id="diary-today" class="soft">回到今天</button></div>
+        <div class="two-col">
+          <article class="panel"><form id="diary-form"><label for="diary-date">日期</label><input id="diary-date" type="date" required><h3>今天過得怎麼樣？</h3><div id="moods" class="moods" role="group" aria-label="選擇心情"></div><label for="diary-text">寫給自己的一段話</label><textarea id="diary-text" rows="9" maxlength="4000" placeholder="今天發生了什麼事？"></textarea><p id="mood-message" class="notice">每一種心情，都值得被好好接住。</p><div class="field-row"><button type="submit">保存日記</button><button id="diary-delete" type="button" class="soft danger">刪除此日記</button></div></form></article>
+          <article class="panel"><h3>最近的日記</h3><div id="diary-history" class="record-list"></div></article>
+        </div>
+      </section>
+      <section id="page-calendar" class="page" hidden>
+        <div class="page-heading"><div><p class="eyebrow">每一日都是回憶</p><h2>生活回憶月曆</h2></div><button id="calendar-today" class="soft">今天</button></div>
+        <div class="two-col"><article class="panel"><label class="calendar-region">節日地區<select id="calendar-region" aria-label="節日地區"><option value="TW">台灣</option><option value="HK">香港</option><option value="BOTH">台灣＋香港</option></select></label><p id="holiday-coverage" class="muted small"></p><div class="calendar-head"><button id="prev-month" aria-label="上個月">‹</button><h3 id="calendar-month"></h3><button id="next-month" aria-label="下個月">›</button></div><div class="calendar-grid" id="calendar-grid"></div><div class="legend"><span><i class="dot diary-dot"></i>日記</span><span><i class="dot money-dot"></i>花費</span><span><i class="dot wish-dot"></i>願望</span><span><i class="dot task-dot"></i>任務</span><span><i class="dot holiday-dot"></i>官方假期</span><span><i class="dot festival-dot"></i>節日（不一定放假）</span></div></article><article class="panel"><h3 id="day-detail-title"></h3><div id="day-detail"></div><div class="field-row"><button id="calendar-diary">寫／編輯日記</button><button id="calendar-expenses" class="soft">新增花費</button></div></article></div>
+      </section>
+      <section id="page-expenses" class="page" hidden>
+        <div class="page-heading"><div><p class="eyebrow">把生活好好照顧</p><h2>每日生活記帳</h2></div><label class="inline-label">統計月份 <input id="expense-month" type="month"></label></div>
+        <div class="money-summary" id="money-summary"></div>
+        <div class="two-col"><article class="panel"><h3>新增一筆花費</h3><form id="expense-form"><label for="expense-date">日期</label><input id="expense-date" type="date" required><label for="expense-name">消費名稱</label><input id="expense-name" maxlength="60" placeholder="例如：早餐、交通" required><div class="field-row fields"><div><label for="expense-amount">金額</label><input id="expense-amount" type="number" min="0.01" max="100000000" step="0.01" required placeholder="0.00"></div><div><label for="expense-currency">幣別</label><select id="expense-currency"><option value="TWD">台幣 TWD</option><option value="HKD">港幣 HKD</option><option value="USD">美元 USD</option></select></div></div><label for="expense-category">類別</label><select id="expense-category"><option>飲食</option><option>交通</option><option>購物</option><option>娛樂</option><option>生活</option><option>其他</option></select><button type="submit">儲存花費</button></form><hr><form id="budget-form"><h3>每月預算</h3><p class="muted small">使用目前選擇的月份與幣別（0 表示不設定）。</p><div class="field-row"><input id="budget-amount" type="number" min="0" max="100000000" step="0.01" placeholder="預算" required aria-label="每月預算"><button type="submit">設定</button></div></form></article><article class="panel"><div class="section-head"><h3>本月消費紀錄</h3><span id="expense-count" class="tag"></span></div><div id="expense-list" class="record-list"></div><hr><h3>消費分類</h3><div id="expense-chart"></div></article></div>
+      </section>
+      <section id="page-social" class="page" hidden>
+        <div class="page-heading"><div><p class="eyebrow">把溫柔分享出去</p><h2>好友星球</h2></div><button id="social-refresh" class="soft" hidden>更新好友</button></div>
+        <article id="social-setup" class="panel"><h3>好友功能尚未連線</h3><p class="notice" id="social-setup-message">請先建立自己的 Supabase 專案、執行 social-schema.sql、social-blessings.sql 並填寫 social-config.js。原本的星球、日記及記帳仍能使用。</p></article>
+        <div id="social-auth" class="two-col" hidden>
+          <article class="panel"><h3>登入／建立帳號</h3><form id="login-form"><label for="auth-email">Email</label><input id="auth-email" type="email" autocomplete="email" required placeholder="你的電子信箱"><label for="auth-password">密碼</label><input id="auth-password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required placeholder="至少 8 個字元"><div class="field-row"><button type="submit">登入</button><button type="button" id="sign-up" class="soft">建立帳號</button></div><button type="button" id="reset-password" class="soft">忘記密碼</button><p id="auth-message" class="muted small" role="status"></p></form></article>
+          <article class="panel"><h3>好友圈的隱私</h3><p class="notice">好友功能需要網路及帳號。你的電子信箱不顯示給好友；日記、記帳和未分享願望不會送往資料庫。只有你主動分享的願望、留言、小屋裝飾及贈送的祝福籤會依選擇的權限顯示。</p></article>
+        </div>
+        <div id="social-online" hidden>
+          <div class="social-summary">
+            <article class="panel"><p class="eyebrow">收到的好友愛心</p><div class="social-heart">♥ <strong id="social-hearts">0</strong></div><p class="muted small">與本機愛心商店餘額分開。</p></article>
+            <article class="panel"><p class="eyebrow">今日可贈送</p><div class="social-heart"><strong id="gift-remaining">3</strong> / 3 ♥</div><p class="muted small">台灣／香港時間每日重置。</p></article>
+            <article class="panel"><p class="eyebrow">我的邀請碼</p><div class="invite-code" id="invite-code"></div><button id="copy-invite" class="soft full">複製邀請碼</button></article>
+          </div>
+          <div class="social-columns">
+            <div class="social-column">
+              <article class="panel"><div class="section-head"><h3>我的好友</h3><span class="tag" id="friends-count">0</span></div><form id="invite-form"><label for="invite-input">輸入好友邀請碼</label><div class="field-row"><input id="invite-input" maxlength="12" placeholder="12 碼邀請碼" required><button type="submit">送出邀請</button></div></form><div id="friend-requests" class="record-list"></div><div id="friends-list" class="record-list"></div></article>
+              <article class="panel"><h3>收到的愛心</h3><div id="gift-list" class="record-list"></div></article>
+              <article class="panel"><div class="section-head"><h3>好友祝福信箱</h3><span id="blessing-quota" class="tag"></span></div><p id="blessing-inbox-note" class="muted small">載入祝福中…</p><div id="blessing-inbox" class="record-list"></div></article>
+              <article class="panel"><h3>我的好友小屋</h3><form id="social-profile-form"><label for="social-nickname">顯示暱稱</label><input id="social-nickname" maxlength="24" required><label class="check-row"><input type="checkbox" id="room-visible"> 允許已接受的好友拜訪小屋</label><p class="muted small">啟用並儲存才會上傳目前家具清單。更換裝飾後可再儲存一次。</p><button type="submit">儲存暱稱與小屋</button></form><button id="sign-out" class="soft full">登出好友帳號</button></article>
+            </div>
+            <div class="social-column">
+              <article class="panel"><div class="section-head"><h3>願望留言板</h3><button id="wish-board-new" class="soft">新增願望 →</button></div><p class="muted small">公開願望：所有登入玩家可看；好友願望：只限已接受的好友。留言遵循該願望的權限。</p><div class="field-row"><select id="wish-board-filter" aria-label="篩選願望"><option value="all">全部可見願望</option><option value="friends">好友限定</option><option value="own">自己分享的</option><option value="public">公開願望</option></select></div><div id="wish-board"></div></article>
+              <article class="panel"><h3>我分享的願望</h3><p class="muted small">改回私人會移除雲端副本及相關留言；本機原始願望仍在。</p><div id="own-shared-wishes" class="record-list"></div></article>
+            </div>
+          </div>
+        </div><p id="social-status" class="notice" role="status" hidden></p>
+      </section>
+      <section id="page-profile" class="page" hidden>
+        <div class="page-heading"><div><p class="eyebrow">自己的小小角落</p><h2>我的星球</h2></div></div>
+        <div class="two-col">
+          <article class="panel"><h3>專屬動物小屋</h3><canvas id="room" width="240" height="135" aria-label="動物小屋像素預覽"></canvas><p class="muted small">取得裝飾後自動佈置在小屋內。</p><h3>愛心商店</h3><div id="shop-list" class="record-list"></div></article>
+          <article class="panel"><h3>App 與資料管理</h3><div class="settings-stack"><button id="install-app">安裝小小星球 App</button><p id="install-help" class="muted small">使用正式 HTTPS 網址開啟可安裝；支援情況依瀏覽器而異。</p><button id="export-data" class="soft">匯出資料備份</button><label class="file-label">匯入資料備份（會取代目前資料）<input id="import-data" type="file" accept=".json,application/json"></label><button id="reset-data" class="soft danger">清除本裝置的小小星球資料</button><p class="notice">日記、未分享願望、記帳及收藏冊只存在目前瀏覽器，不會自動雲端同步。好友祝福信箱及已分享內容使用好友帳號。清理瀏覽器或更換裝置可能遺失紀錄，請定期備份。備份檔含私人內容，請勿公開。</p><p id="storage-status" class="muted small" role="status"></p></div></article>
+        </div>
+      </section>
+      <footer>願所有溫柔，都能在某一天回到你身邊。<span>小小星球 v2.3</span></footer>
     </main>
-
-    <!-- 網頁底部 -->
-    <footer>
-        <p>願所有溫柔，都能在某一天回到你身邊。</p>
-    </footer>
-
-<audio id="bgm" src="audio/bgm.mp3" loop></audio>
-
-    <script src="script.js"></script>
-
+  </div>
+  <dialog id="letter-dialog"><div class="letter"><div class="section-head"><span class="eyebrow">一封給你的信</span><button id="close-letter" aria-label="關閉信件" class="soft">×</button></div><h2 id="letter-title"></h2><p id="letter-message"></p><button id="letter-done" class="gold">好好收藏</button></div></dialog>
+  <dialog id="friend-dialog"><div class="letter social-dialog"><div class="section-head"><h3 id="visit-title">好友小屋</h3><button id="close-visit" class="soft">×</button></div><canvas id="friend-room" width="240" height="135" aria-label="好友的像素風小屋"></canvas><p id="visit-message"></p><button id="visit-done" class="gold">回到好友星球</button></div></dialog>
+  <dialog id="share-dialog"><div class="letter social-dialog"><div class="section-head"><h3>願望分享權限</h3><button id="close-share" class="soft">×</button></div><p id="share-preview"></p><label for="share-scope">誰可以看到這個願望？</label><select id="share-scope"><option value="private">私人 — 不在雲端留言板顯示</option><option value="friends">只限已接受的好友</option><option value="public">公開 — 所有登入玩家</option></select><p class="small">只有選擇分享才上傳文字。改回私人會刪除雲端願望及留言；已經被其他人看到的文字無法收回。</p><button id="save-share" class="gold">儲存權限</button></div></dialog>
+  <dialog id="blessing-gift-dialog"><div class="letter social-dialog"><div class="section-head"><h3>送出一張好運籤</h3><button id="close-blessing-gift" class="soft" aria-label="關閉贈送畫面">×</button></div><form id="blessing-gift-form"><label for="blessing-friend">送給哪位好友？</label><select id="blessing-friend" required></select><label for="blessing-card-select">選擇祝福籤</label><select id="blessing-card-select" required></select><p id="blessing-send-preview" class="notice"></p><p id="blessing-send-note" class="small"></p><button id="blessing-send" class="gold" type="submit">確認贈送</button></form></div></dialog>
+  <dialog id="password-dialog"><div class="letter social-dialog"><h3>設定新密碼</h3><form id="password-form"><label for="new-password">新密碼（至少 8 個字元）</label><input id="new-password" type="password" minlength="8" maxlength="128" required autocomplete="new-password"><button class="gold" type="submit">更新密碼</button></form></div></dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <audio id="bgm" src="audio/bgm.mp3" loop preload="none"></audio>
+  <script src="wish-studio.js" defer></script>
+  <script src="holidays.js" defer></script>
+  <script src="art.js" defer></script>
+  <script src="luck-data.js" defer></script>
+  <script src="luck.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="social-config.js" defer></script>
+  <script src="social.js" defer></script>
 </body>
-
 </html>
-

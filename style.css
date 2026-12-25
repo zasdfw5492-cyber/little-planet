@@ -1,327 +1,52 @@
-/* ===== 全域配色 ===== */
-
-:root {
-    --background: #172735;
-    --panel: #263d48;
-    --text: #f5dfb5;
-    --muted: #b9ccc3;
-    --border: #789b8b;
-    --button: #35584d;
-    --button-hover: #496f60;
-    --shadow: #10202b;
-}
-
-
-/* ===== 基礎設定 ===== */
-
-* {
-    box-sizing: border-box;
-}
-
-[hidden] {
-    display: none !important;
-}
-
-body {
-    margin: 0;
-    padding: 24px;
-    background: var(--background);
-    color: var(--text);
-    font-family: "Microsoft JhengHei",
-        "PingFang TC", sans-serif;
-    text-align: center;
-
-    transition: background 0.6s,
-                color 0.6s;
-}
-
-
-/* ===== 白天模式 ===== */
-
-body.day-mode {
-    --background: #dcebe0;
-    --panel: #f5efdb;
-    --text: #425e50;
-    --muted: #61796c;
-    --border: #88a18b;
-    --button: #d3e2c5;
-    --button-hover: #bdd5ae;
-    --shadow: #aebfaf;
-}
-
-
-/* ===== 網頁標題 ===== */
-
-header {
-    margin: 12px auto 28px;
-}
-
-header h1 {
-    margin: 0;
-    font-size: clamp(32px, 6vw, 52px);
-    letter-spacing: 6px;
-    text-shadow: 3px 3px var(--shadow);
-    cursor: pointer;
-}
-
-header h2 {
-    margin: 12px 0 0;
-    color: var(--muted);
-    font-size: 19px;
-    letter-spacing: 5px;
-    font-weight: normal;
-}
-
-
-/* ===== 主要內容 ===== */
-
-main {
-    width: 100%;
-    max-width: 980px;
-    margin: 0 auto;
-}
-
-
-/* ===== 遊戲畫面 ===== */
-
-#game {
-    padding: 14px;
-    background: var(--panel);
-    border: 3px solid var(--border);
-    border-radius: 9px;
-    box-shadow: 0 6px 0 var(--shadow);
-}
-
-#world {
-    display: block;
-    width: 100%;
-    height: auto;
-
-    border: 3px solid var(--shadow);
-
-    image-rendering: pixelated;
-}
-
-
-/* ===== 場景名稱與對話 ===== */
-
-#scene-title {
-    margin: 24px 0 12px;
-    font-size: clamp(22px, 4vw, 30px);
-    letter-spacing: 2px;
-}
-
-#message {
-    color: var(--muted);
-    min-height: 60px;
-    margin: 12px 8px;
-    font-size: 16px;
-    line-height: 1.9;
-    overflow-wrap: anywhere;
-}
-
-
-/* ===== 場景導覽及互動按鈕 ===== */
-
-nav,
-#controls {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    margin-top: 24px;
-}
-
-
-/* ===== 統一按鈕風格 ===== */
-
-button {
-    min-height: 52px;
-    padding: 12px 8px;
-
-    background: var(--button);
-    color: var(--text);
-
-    border: 2px solid var(--border);
-    border-radius: 6px;
-
-    font-family: inherit;
-    font-size: 16px;
-    font-weight: bold;
-
-    cursor: pointer;
-
-    box-shadow: 0 4px 0 var(--shadow);
-
-    transition: background 0.2s,
-                transform 0.15s;
-
-    touch-action: manipulation;
-}
-
-button:hover {
-    background: var(--button-hover);
-}
-
-button:active {
-    transform: translateY(3px);
-    box-shadow: 0 1px 0 var(--shadow);
-}
-
-button:focus-visible,
-input:focus-visible {
-    outline: 3px solid #e7c58d;
-    outline-offset: 3px;
-}
-
-
-/* ===== 愛心計數器 ===== */
-
-main > p {
-    width: fit-content;
-    margin: 28px auto;
-    padding: 12px 25px;
-
-    background: var(--panel);
-
-    border: 2px solid var(--border);
-    border-radius: 8px;
-}
-
-#hearts {
-    color: #d78ea8;
-    font-size: 24px;
-    font-weight: bold;
-}
-
-
-/* ===== 願望輸入框 ===== */
-
-#wish-input {
-    width: 100%;
-    margin-top: 20px;
-    padding: 16px;
-
-    background: var(--panel);
-    color: var(--text);
-
-    border: 2px solid var(--border);
-    border-radius: 6px;
-
-    font-family: inherit;
-    font-size: 16px;
-}
-
-#wish-input::placeholder {
-    color: var(--muted);
-}
-
-
-/* ===== 秘密信件按鈕 ===== */
-
-#secret-gift {
-    margin: 8px auto 24px;
-    padding: 14px 28px;
-
-    background: #e5c69c;
-    color: #675044;
-    border-color: #f3dbb7;
-}
-
-#secret-gift:hover {
-    background: #f2d8b3;
-}
-
-
-/* ===== 秘密信件外觀 ===== */
-
-#secret-letter {
-    max-width: 640px;
-    margin: 20px auto;
-    padding: 30px;
-
-    background: #f5e8d0;
-    color: #695445;
-
-    border: 4px double #b99a77;
-    border-radius: 8px;
-
-    box-shadow: 0 6px 0 var(--shadow);
-}
-
-#secret-letter h2 {
-    margin-top: 10px;
-    font-size: 24px;
-    color: #8c6e55;
-    letter-spacing: 2px;
-}
-
-#secret-message {
-    font-size: 16px;
-    line-height: 2.1;
-    white-space: pre-line;
-    overflow-wrap: anywhere;
-}
-
-#close-letter {
-    margin-top: 15px;
-    background: #d7c0a3;
-    border-color: #b99a77;
-    color: #695445;
-}
-
-
-/* ===== 網頁底部 ===== */
-
-footer {
-    margin: 40px 0 16px;
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.8;
-}
-
-
-/* ===== 手機版排版 ===== */
-
-@media (max-width: 600px) {
-
-    body {
-        padding: 12px;
-    }
-
-    header h1 {
-        letter-spacing: 3px;
-    }
-
-    header h2 {
-        font-size: 15px;
-    }
-
-    #game {
-        padding: 7px;
-    }
-
-    nav,
-    #controls {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
-        margin-top: 18px;
-    }
-
-    button {
-        font-size: 14px;
-        min-height: 48px;
-    }
-
-    #message {
-        font-size: 15px;
-    }
-
-    #secret-letter {
-        padding: 18px;
-    }
-
-    #secret-message {
-        font-size: 15px;
-    }
-
-}
+:root{color-scheme:dark;--bg:#142632;--shell:#1b303b;--panel:#203b43;--panel2:#29494d;--text:#f6e7ca;--muted:#bad0c2;--sub:#87aa9f;--border:#52786d;--accent:#b5d3a0;--button:#3f6558;--button-hover:#527c68;--shadow:#0f2029;--gold:#eed39b;--pink:#f1a9bc;--danger:#ffb2ad}
+*{box-sizing:border-box}html{min-height:100%;scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:"Microsoft JhengHei","PingFang TC",Arial,sans-serif;line-height:1.6;min-height:100vh}body.day-mode{color-scheme:light;--bg:#e6efde;--shell:#d8e8d3;--panel:#fcf5df;--panel2:#e9ebd4;--text:#314b43;--muted:#52695c;--sub:#507366;--border:#a0b49a;--accent:#4d7756;--button:#d4e5c0;--button-hover:#c0d8a7;--shadow:#cad7c2;--gold:#936629;--pink:#a64970;--danger:#a03037}
+[hidden]{display:none!important}button,input,select,textarea{font:inherit;color:inherit}button{border:1px solid var(--border);background:var(--button);padding:10px 14px;min-height:43px;border-radius:6px;font-weight:700;cursor:pointer;box-shadow:0 3px 0 var(--shadow);transition:background .15s,transform .15s;touch-action:manipulation}button:hover{background:var(--button-hover)}button:active{transform:translateY(2px);box-shadow:none}button:disabled{opacity:.58;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.soft{background:var(--panel2);font-weight:600}.gold{background:#ecd4a3;color:#58452f;border-color:#eecc88}.gold:hover{background:#f6e4ba}.danger{color:var(--danger)}.full{width:100%}h1,h2,h3,p{margin:0}h2{font-size:clamp(23px,3vw,32px);line-height:1.25;letter-spacing:.025em}h3{font-size:17px;line-height:1.4}small,.small{font-size:12px}.muted{color:var(--muted)}.eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--sub);margin-bottom:5px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px max(22px,calc((100vw - 1320px)/2));background:var(--shell);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}.brand{display:flex;align-items:center;gap:12px;min-width:0}.brand img{image-rendering:pixelated;border-radius:8px;border:1px solid var(--border)}.brand h1{font-size:19px;letter-spacing:.025em;cursor:pointer}.brand p{font-size:11px;color:var(--muted)}.top-actions{display:flex;gap:8px;align-items:center;flex-shrink:0}.heart-pill{background:var(--panel2);color:var(--pink);border:1px solid var(--border);padding:7px 13px;border-radius:20px;white-space:nowrap}.layout{display:grid;grid-template-columns:170px minmax(0,1fr);max-width:1320px;margin:auto;gap:25px;padding:24px}.app-nav{display:flex;flex-direction:column;gap:8px;align-self:start;position:sticky;top:111px}.app-nav button{text-align:left;display:flex;gap:13px;align-items:center;background:transparent;box-shadow:none;border-color:transparent;color:var(--muted);padding:12px}.app-nav button span{font-size:21px;width:23px;text-align:center}.app-nav button.active{background:var(--panel2);color:var(--text);border:1px solid var(--border);box-shadow:3px 0 0 var(--accent) inset}.nav-note{font-size:12px;color:var(--sub);padding:18px 12px;border-top:1px solid var(--border);margin-top:10px}.page-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.planet-grid{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(235px,1fr);gap:17px;align-items:start}.planet-aside{display:grid;gap:16px}.panel{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:19px;box-shadow:0 4px 0 var(--shadow);min-width:0}.panel h3{margin-bottom:12px}.compact{padding:16px}.world-panel{padding:9px;overflow:hidden}.world-top{padding:5px 7px 10px;display:flex;justify-content:space-between;font-size:12px;letter-spacing:.06em;color:var(--muted)}.live-dot:before{content:"";display:inline-block;width:6px;height:6px;background:#a9cd92;margin-right:5px;border-radius:50%}canvas{display:block;width:100%;height:auto;image-rendering:pixelated;background:#20334a;border:2px solid var(--shadow);border-radius:3px}#room{margin-bottom:12px}.scene-copy{padding:16px 9px 9px;min-height:105px}.scene-copy h3{font-size:21px;margin-bottom:5px}.scene-copy p{color:var(--muted);font-size:14px;overflow-wrap:anywhere}.scene-nav{display:flex;flex-wrap:wrap;gap:6px;padding:8px 5px;border-top:1px solid var(--border)}.scene-nav button{flex:1 1 auto;font-size:12px;padding:7px 8px;min-height:36px;box-shadow:none;background:var(--panel2)}.scene-nav button.active{background:var(--accent);color:#203a33;border-color:var(--accent)}.controls{display:flex;flex-wrap:wrap;gap:8px;padding:8px 5px 7px}.controls button{flex:1 1 120px}#wish-box{padding:11px 5px 5px}#wish-box small{display:block;color:var(--muted);margin-top:6px}.section-head,.field-row,.calendar-head,.inline-label{display:flex;justify-content:space-between;align-items:center;gap:9px}.section-head h3{margin-bottom:0}.section-head{margin-bottom:12px}.tag{font-size:12px;background:var(--panel2);border:1px solid var(--border);padding:2px 8px;border-radius:20px;white-space:nowrap;color:var(--muted)}.progress{height:6px;overflow:hidden;background:var(--shadow);border-radius:5px;margin-bottom:14px}.progress>div{height:100%;background:var(--accent);transition:width .2s;width:0}.task{display:flex;gap:8px;padding:9px 0;border-bottom:1px solid var(--border);align-items:center;font-size:13px}.task:last-child{border:0}.task strong{font-weight:600;flex:1}.task .tick{border:1px solid var(--border);width:20px;height:20px;display:grid;place-content:center;border-radius:5px;color:var(--sub);flex-shrink:0}.task.done .tick{background:var(--accent);color:#243b32}.task.done strong{color:var(--muted)}.reward{color:var(--pink);font-size:12px;white-space:nowrap}.compact .small{margin-top:10px}.stat-row{display:flex;justify-content:space-between;gap:6px;margin:12px 0 15px;text-align:center}.stat-row>div{flex:1}.stat-row strong{display:block;color:var(--gold);font-size:25px;line-height:1.1}.stat-row small{display:block;color:var(--muted);margin-top:6px}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:17px;align-items:start}form{display:grid;gap:9px}label{display:block;color:var(--muted);font-size:13px;font-weight:700}input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:10px 12px;min-height:44px;min-width:0}input::placeholder,textarea::placeholder{color:var(--sub)}textarea{resize:vertical;line-height:1.8}input[type=date],input[type=month]{min-width:0}input[type=file]{font-size:12px}.field-row{justify-content:flex-start}.field-row input{flex:1;min-width:0}.field-row button{flex-shrink:0}.fields>div{flex:1;min-width:0}.moods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:3px 0 9px}.moods button{display:grid;gap:3px;place-content:center;text-align:center;min-height:73px;font-size:12px;background:var(--panel2);padding:3px}.moods button span{font-size:25px}.moods button.active{border:2px solid var(--gold);background:var(--button-hover)}.notice{background:var(--panel2);border-left:3px solid var(--accent);border-radius:4px;padding:12px;color:var(--muted);font-size:13px;overflow-wrap:anywhere}.record-list{display:grid;gap:7px}.record{display:flex;gap:10px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding:12px 0;min-width:0}.record:last-child{border:0}.record-text{min-width:0;flex:1}.record-text strong{display:block;font-size:14px;overflow-wrap:anywhere}.record-text p{color:var(--muted);font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}.record button{font-size:12px;min-height:36px;padding:6px 9px}.record .price{white-space:nowrap}.calendar-head h3{margin:0;font-size:19px}.calendar-head button{min-width:40px;font-size:23px;padding:3px}.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:16px 0}.weekday{text-align:center;font-size:12px;color:var(--muted)}.day-cell{padding:5px 2px;min-height:50px;box-shadow:none;background:var(--panel2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:14px}.day-cell.selected{outline:2px solid var(--gold);outline-offset:-2px}.day-cell.today{color:var(--gold)}.day-dots,.legend{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:2px}.diary-dot{background:#e9a7c5}.money-dot{background:#edcc83}.wish-dot{background:#a6c6ef}.task-dot{background:#89cc99}.legend{gap:9px;color:var(--muted);font-size:11px}.detail-content{margin:12px 0}.detail-content p{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted);font-size:14px;margin:5px 0}.money-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:18px}.money-card{padding:16px;background:var(--panel);border:1px solid var(--border);border-radius:8px}.money-card strong{font-size:24px;display:block;color:var(--gold)}.money-card small{color:var(--muted)}.bar-row{margin:9px 0}.bar-label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);gap:8px}.bar-track{height:8px;background:var(--shadow);border-radius:5px;overflow:hidden;margin-top:4px}.bar-fill{background:var(--accent);height:100%}.settings-stack{display:grid;gap:12px}.file-label{border:1px solid var(--border);border-radius:6px;padding:10px}.file-label input{padding:5px;margin-top:6px}.inline-label input{max-width:150px}.panel+.panel{margin-top:0}hr{border:0;border-top:1px solid var(--border);margin:20px 0}#wish-history-panel{margin-top:16px}footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:30px 0 12px;color:var(--sub);font-size:12px}dialog{background:#f6ead1;color:#5b4234;border:4px double #aa8963;border-radius:10px;max-width:min(92vw,550px);padding:0;box-shadow:0 12px 40px #0007}dialog::backdrop{background:#0a1723b0}.letter{padding:24px}.letter .eyebrow{color:#927454}.letter h2{font-size:25px}.letter p{white-space:pre-line;margin:20px 0;line-height:2;overflow-wrap:anywhere}.letter button{color:#654b35}.letter .soft{background:#e3ceb0;border-color:#b89d76}#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#f5e4bd;color:#35473d;padding:10px 18px;border:2px solid #a6b595;border-radius:8px;box-shadow:0 5px 20px #0005;z-index:30;max-width:90vw;text-align:center;font-size:14px;font-weight:700}
+@media(max-width:1000px){.layout{grid-template-columns:130px minmax(0,1fr);gap:15px;padding:18px}.planet-grid{grid-template-columns:1fr}.planet-aside{grid-template-columns:1fr 1fr}.two-col{grid-template-columns:1fr}}
+@media(max-width:650px){.topbar{padding:11px 12px;gap:8px;position:static;align-items:flex-start}.brand{gap:7px}.brand img{width:36px;height:36px}.brand h1{font-size:17px;line-height:1.3}.brand h1 span{display:block;font-size:11px}.brand p{display:none}.top-actions{gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:54%}.top-actions button{padding:4px 8px;min-height:33px;font-size:12px;box-shadow:none}.heart-pill{padding:4px 8px;font-size:13px}.layout{display:block;padding:14px 11px 80px}.app-nav{position:fixed;bottom:0;left:0;right:0;top:auto;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:var(--shell);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;z-index:20}.app-nav button{justify-content:center;flex-direction:column;gap:1px;font-size:12px;line-height:1.2;padding:7px 2px;min-height:49px}.app-nav button.active{box-shadow:0 -2px var(--accent) inset}.nav-note{display:none}.page-heading{margin-bottom:15px;align-items:flex-start}.page-heading button{font-size:12px;padding:7px 9px;min-height:38px}.planet-aside{grid-template-columns:1fr}.panel{padding:15px}.world-panel{padding:6px}.scene-copy{min-height:104px}.scene-nav button{flex:1 1 31%}.controls button{flex:1 1 90px;font-size:13px}.field-row{flex-wrap:wrap}.field-row input{flex-basis:135px}.moods button{min-height:64px}.inline-label{font-size:11px;flex-wrap:wrap;justify-content:end;max-width:132px}.calendar-grid{gap:3px}.day-cell{min-height:43px}.money-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.money-card{padding:12px}.money-card strong{font-size:19px;overflow-wrap:anywhere}.money-card:last-child:nth-child(odd){grid-column:span 2}#toast{bottom:calc(77px + env(safe-area-inset-bottom))}.letter{padding:19px}footer{padding-bottom:5px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+@media(max-width:650px){.record{flex-wrap:wrap}.record-text{flex-basis:100px}.record .price{white-space:normal;overflow-wrap:anywhere;max-width:100%}}
+
+/* 好友星球 */
+.social-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:16px}.social-summary .panel{padding:16px}.social-heart{color:var(--pink);font-size:27px;font-weight:700;margin:5px 0}.invite-code{letter-spacing:.06em;font-family:monospace;font-weight:700;font-size:18px;overflow-wrap:anywhere;margin-bottom:8px;color:var(--gold)}.social-columns{display:grid;grid-template-columns:minmax(240px,.85fr) minmax(0,1.35fr);gap:16px;align-items:start}.social-column{display:grid;gap:16px;min-width:0}.friend-card,.wish-card{border:1px solid var(--border);background:var(--panel2);border-radius:7px;padding:12px;margin:11px 0}.friend-card .field-row,.wish-card .field-row{flex-wrap:wrap}.friend-card button,.wish-card button{font-size:12px;min-height:36px;padding:6px 8px}.friend-card p,.wish-card p{overflow-wrap:anywhere}.friend-stats{display:flex;gap:15px;color:var(--muted);font-size:13px;padding:8px 0}.friend-stats strong{color:var(--gold)}.check-row{display:flex;gap:8px;align-items:center}.check-row input{width:20px;height:20px;min-height:20px;flex-shrink:0}.wish-card canvas{max-width:260px;margin:9px auto;background:#26384b}.wish-card .wish-body{font-size:15px;color:var(--text);white-space:pre-wrap;line-height:1.7;margin:8px 0}.comment-list{border-top:1px solid var(--border);margin-top:12px}.comment-line{padding:8px 0;border-bottom:1px solid var(--border);display:flex;gap:6px;align-items:start}.comment-line .record-text p{white-space:pre-wrap;color:var(--text);font-size:13px}.comment-form{margin-top:10px;display:flex;gap:6px}.comment-form input{min-height:39px}.comment-form button{flex-shrink:0}.social-dialog{max-width:90vw}.social-dialog p{margin:12px 0}.social-dialog input,.social-dialog select{background:#f6e8d0;color:#5b4234;border-color:#b69a76}.social-dialog label{color:#745845}#friend-room{margin-top:10px}#social-status{margin-top:16px}#sign-out{margin-top:16px}.social-dialog .section-head h3{margin:0}
+@media(max-width:950px){.social-columns{grid-template-columns:1fr}}
+@media(max-width:650px){.app-nav{grid-template-columns:repeat(6,minmax(0,1fr))}.app-nav button{font-size:11px}.app-nav button span{font-size:19px}.social-summary{grid-template-columns:1fr 1fr;gap:8px}.social-summary .panel:last-child{grid-column:span 2}.social-summary .panel{padding:12px}.social-heart{font-size:22px}.friend-card,.wish-card{padding:9px}.comment-form{flex-wrap:wrap}.comment-form input{flex:1 1 130px}}
+
+.shared-pets{margin-top:8px;width:100%;max-width:240px;border-color:var(--border)}
+
+/* 2.2 願望畫廊與節日月曆 */
+.wish-preview-panel{margin-top:16px}.wish-preview-panel canvas{max-width:640px;margin:0 auto;border:2px solid var(--border)}.wish-preview-text{font-weight:700;color:var(--text);margin:12px 0 6px;overflow-wrap:anywhere}.calendar-region{display:flex;align-items:center;gap:8px;margin-bottom:8px}.calendar-region select{max-width:190px}.calendar-head{margin-top:13px}.day-cell{min-width:0;min-height:70px;padding:4px 2px}.day-cell.holiday{border-color:#d78da1;background:var(--panel2);color:var(--pink)}.day-cell.festival{border-color:#baac75}.day-cell.weekend{color:var(--sub)}.day-cell.holiday.weekend{color:var(--pink)}.day-cell.selected{outline-color:var(--gold);outline-width:2px}.day-name{display:block;font-size:9px;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;width:100%;max-width:100%;text-align:center;font-weight:600;color:var(--pink)}.day-cell.festival:not(.holiday) .day-name{color:var(--gold)}.holiday-dot{background:#e7a0b1}.festival-dot{background:#d4c17f}.holiday-list{display:grid;gap:7px;margin:8px 0 14px}.holiday-line{padding:8px;border-left:3px solid var(--gold);background:var(--panel2);border-radius:4px;color:var(--text);font-size:13px}.holiday-line.official{border-left-color:var(--pink)}.holiday-line small{display:block;color:var(--muted)}.wish-card canvas{max-width:320px} 
+@media(max-width:650px){.calendar-region select{max-width:160px}.calendar-grid{gap:2px}.day-cell{min-height:58px;font-size:13px;padding:4px 1px}.day-name{font-size:8px}.legend{gap:7px}.wish-preview-panel{padding:10px}}
+
+/* 2.3 好運補給站：維持原版日夜色系及像素風格 */
+.luck-tools{display:grid;gap:7px;margin:12px 0 8px;padding:13px;background:var(--panel2);border:1px solid var(--border);border-radius:7px}
+.luck-tools select{max-width:100%}.luck-tools p{margin:0}
+.luck-result{position:relative;margin:15px 0 2px;padding:19px;background:#f4ead3;color:#4c473f;border:4px double #b99b72;border-radius:8px;box-shadow:0 4px #0002}
+.luck-result-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.luck-result .tag{background:#e4d7b9;border-color:#bfab80;color:#655641}.luck-card-number{font-size:12px;color:#89785e}
+.luck-result h3{color:#5a4b3f;font-size:clamp(19px,3vw,26px);margin:4px 0 9px}
+.luck-result>p{font-size:15px;line-height:1.9;margin:0 0 18px;color:#5f5445;overflow-wrap:anywhere}
+.luck-card-actions{display:flex;gap:7px;flex-wrap:wrap}
+.luck-card-actions button{flex:1 1 105px;min-height:40px;font-size:13px;padding:8px;color:#564a39}
+.luck-card-actions .soft{background:#e5d9bd;border-color:#c2ae8b;color:#564a39}
+.luck-card-actions .soft:hover{background:#f1dfb3}.luck-card-actions .gold{background:#dfbb7c;border-color:#a98754}
+.luck-section{display:grid;gap:16px;margin-top:17px}
+.luck-daily-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.luck-tile{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:7px;min-width:0;min-height:172px;padding:14px;background:var(--panel2);border:1px solid var(--border);border-radius:7px}
+.luck-kicker{font-size:12px;font-weight:700;color:var(--muted)}
+.luck-tile strong{font-size:17px;color:var(--gold);overflow-wrap:anywhere}
+.luck-tile small{color:var(--muted);line-height:1.6;overflow-wrap:anywhere}
+.luck-swatch{width:48px;height:48px;border:3px solid var(--border);box-shadow:inset 0 0 0 4px #ffffff22;image-rendering:pixelated;border-radius:4px}
+#luck-item-art{width:48px;height:48px;max-width:48px;aspect-ratio:1;image-rendering:pixelated;border:0;margin:0;background:transparent}
+.luck-task button{margin-top:auto;width:100%;font-size:13px}.luck-task button[aria-pressed="true"]{background:var(--accent);color:#2b4439}
+.luck-collection-bar{display:flex;align-items:center;gap:10px;margin:9px 0 15px}.luck-collection-bar select{max-width:240px}
+.luck-collection-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;max-height:720px;overflow:auto}
+.luck-mini-card{display:flex;flex-direction:column;gap:7px;border:1px solid var(--border);background:var(--panel2);border-radius:7px;padding:13px;min-width:0}
+.luck-mini-card strong{color:var(--gold);font-size:16px}.luck-mini-card p{font-size:13px;line-height:1.65;overflow-wrap:anywhere;flex:1}
+.luck-mini-card .field-row{flex-wrap:wrap;margin-top:auto}.luck-mini-card button{font-size:12px;min-height:36px;padding:6px 10px}
+.blessing-mail{padding:12px 0;border-bottom:1px solid var(--border)}.blessing-mail:last-child{border-bottom:0}
+.blessing-mail strong{display:block;color:var(--gold);margin:5px 0}.blessing-mail p{overflow-wrap:anywhere;margin:4px 0}.blessing-mail .field-row{flex-wrap:wrap}
+.blessing-mail button{font-size:12px;min-height:36px;padding:6px 10px}
+#blessing-gift-dialog{max-height:90dvh;overflow:auto}#blessing-send-preview{white-space:pre-wrap}
+@media(max-width:720px){.luck-daily-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.luck-task{grid-column:span 2;min-height:142px}.luck-tile{padding:12px;min-height:145px}.luck-result{padding:13px}.luck-collection-list{max-height:620px}.luck-collection-bar{flex-wrap:wrap}}
+@media(max-width:380px){.luck-daily-grid{grid-template-columns:1fr}.luck-task{grid-column:auto}}
