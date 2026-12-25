@@ -1,4 +1,4 @@
 window.LP_SOCIAL_CONFIG = {
-    url: "https://zbzopiadjvvlrwibbqqz.supabase.co",
-    publishableKey: "在這裡貼上你剛才複製的金鑰"
+    url: "你的 Supabase Project URL",
+    publishableKey: "你的完整 sb_publishable_ 金鑰"
 };
